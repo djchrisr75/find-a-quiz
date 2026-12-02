@@ -981,12 +981,12 @@ async function runSqSync(why) {
   sqRunning = true;
   try {
     const r = await sq.syncAll({ upsert: sqUpsert, markUnseen: sqMarkUnseen, knownCountry: (id) => (db.listings['sq' + id] || {}).country || '' });
-    db.sqSync = Object.assign({ at: nowIso(), why }, r); console.log('SpeedQuizzing import:', JSON.stringify(db.sqSync));
+    db.sqSync = Object.assign({ at: nowIso(), why, v: 2 }, r); console.log('SpeedQuizzing import:', JSON.stringify(db.sqSync));
   } catch (e) { db.sqSync = { at: nowIso(), why, error: e.message }; console.error('SpeedQuizzing import failed:', e.message); }
   finally { sqRunning = false; save(); }
 }
 const SQ_ON = process.env.SQ_SYNC !== '0' && !NO_GEOCODE;
-function sqDue() { return SQ_ON && (!db.sqSync || db.sqSync.world == null || Date.now() - Date.parse(db.sqSync.at) > 6 * 86400_000); }
+function sqDue() { return SQ_ON && (!db.sqSync || db.sqSync.v !== 2 || Date.now() - Date.parse(db.sqSync.at) > 6 * 86400_000); }
 
 // ---- Housekeeping every few minutes ---------------------------------------------------------------
 async function sweep() {
