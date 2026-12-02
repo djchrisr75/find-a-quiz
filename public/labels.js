@@ -13,10 +13,10 @@
       transport: 'Near public transport', wifi: 'Free Wi-Fi', veggie: 'Veggie food',
     },
     PRIZES: { cash: 'Cash', bartab: 'Bar tab', vouchers: 'Vouchers', jackpot: 'Jackpot', trophy: 'Trophy', charity: 'For charity' },
-    CURRENCIES: ['GBP', 'EUR', 'USD', 'AUD', 'CAD', 'NZD', 'ZAR', 'INR', 'SGD', 'AED', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'JPY'],
+    CURRENCIES: ['GBP', 'EUR', 'USD', 'AUD', 'CAD', 'NZD', 'ZAR', 'INR', 'SGD', 'AED', 'OMR', 'QAR', 'HKD', 'THB', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CZK', 'HUF', 'JPY'],
     // ISO country codes, for the country picker (names come from the browser in the visitor's language)
     COUNTRIES: ('GB IE US CA AU NZ ES FR DE IT PT NL BE LU CH AT DK SE NO FI IS PL CZ SK HU RO BG GR CY MT HR SI EE LV LT ' +
-      'TR AE QA BH OM KW SA IL EG MA TN ZA KE NG GH IN LK SG MY TH VN PH ID HK TW JP KR CN MX BR AR CL CO PE UY CR PA DO ' +
+      'TR AE QA BH OM KW KZ SA IL EG MA TN ZA KE NG GH IN LK SG MY TH VN PH ID HK TW JP KR CN MX BR AR CL CO PE UY CR PA DO ' +
       'JM BB BS TT BM GI IM JE GG FK').split(' '),
   };
 

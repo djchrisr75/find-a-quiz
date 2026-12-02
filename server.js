@@ -9,6 +9,7 @@ const crypto = require('crypto');
 const S = require('./public/schedule');
 const L = require('./public/labels');
 const { seedListings, slugify } = require('./lib/seed');
+const { worldListings } = require('./lib/seed-world');
 const sq = require('./lib/speedquizzing');
 
 // ---- Settings (Railway Variables) --------------------------------------------------------------
@@ -55,6 +56,16 @@ if (!db.migrations.wallHeath1stMonday) {
     if (/Hickory.s Wall Heath/i.test(l.title || '') && l.schedule && l.schedule.repeat === 'monthly') l.schedule.weeks = [1];
   }
   db.migrations.wallHeath1stMonday = new Date().toISOString(); save();
+}
+// Quiz nights in holiday and city-break spots that SpeedQuizzing doesn't cover (Dec 2026), added once
+if (!db.migrations.worldSeed1) {
+  const taken = new Set(Object.values(db.listings).map((l) => l.slug));
+  for (const l of worldListings(slugify)) {
+    if (db.listings[l.id]) continue;
+    let slug = l.slug, n = 2; while (taken.has(slug)) slug = `${l.slug}-${n++}`;
+    l.slug = slug; taken.add(slug); db.listings[l.id] = l;
+  }
+  db.migrations.worldSeed1 = new Date().toISOString(); save();
 }
 setImmediate(() => addBqlLogo());
 
@@ -936,7 +947,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-// ---- SpeedQuizzing quiz nights in the USA and Europe (see lib/speedquizzing.js) ---------------------------------
+// ---- SpeedQuizzing quiz nights around the world (see lib/speedquizzing.js) ---------------------------------
 function sqUpsert(data, sqId) {
   const id = 'sq' + sqId, ex = db.listings[id];
   if (ex && (ex.manageHash || ex.source !== 'speedquizzing' || ex.status === 'deleted')) { ex.sqSeen = nowIso(); return 'skipped'; } // claimed or removed: leave alone
@@ -975,7 +986,7 @@ async function runSqSync(why) {
   finally { sqRunning = false; save(); }
 }
 const SQ_ON = process.env.SQ_SYNC !== '0' && !NO_GEOCODE;
-function sqDue() { return SQ_ON && (!db.sqSync || db.sqSync.europe == null || Date.now() - Date.parse(db.sqSync.at) > 6 * 86400_000); }
+function sqDue() { return SQ_ON && (!db.sqSync || db.sqSync.world == null || Date.now() - Date.parse(db.sqSync.at) > 6 * 86400_000); }
 
 // ---- Housekeeping every few minutes ---------------------------------------------------------------
 async function sweep() {

@@ -15,9 +15,11 @@ There is nothing to install. It runs on Node.js 20 or newer, the same way as the
 | `/claim/...` | "Is this your quiz?" Hosts of the quizzes we found online can claim them (£2 per quiz date) to fix the details and get a ✓ Confirmed badge |
 | `/admin` | Your admin page (see below) |
 
+**Holiday and city-break quizzes:** 18 English-language quizzes that SpeedQuizzing doesn't cover, in Prague, Barcelona, Lisbon, Budapest, Berlin, Amsterdam, Madeira, Lanzarote and the Costa Blanca/Murcia, are in `lib/seed-world.js`. They were added once (December 2026) and are marked found online.
+
 **Starting quizzes:** 85 Midlands quizzes found online (SpeedQuizzing's quiz finder, DesignMyNight, venue and tourism sites, CAMRA), plus your seven Big Quiz Live nights (marked ✓ Confirmed). They are in `lib/seed.js` and are only added the first time the site starts. Found-online ones say so on their page and ask players to check with the venue.
 
-**SpeedQuizzing USA:** every SpeedQuizzing trivia night in the USA is copied from SpeedQuizzing's public quiz finder (`lib/speedquizzing.js`): about 285 quizzes across 33 states in November 2026. It runs a minute after the site first starts, then once a week. New ones are added, details are refreshed, and ones that disappear from SpeedQuizzing for 45 days are hidden. Once a host claims one, the import never touches it again. You can run it by hand, and see the last result, on the admin page. Set `SQ_SYNC=0` in Railway Variables to switch it off. SpeedQuizzing doesn't say how often each quiz runs, so they're listed as weekly with a note to check with the venue.
+**SpeedQuizzing worldwide:** every SpeedQuizzing quiz night with a map pin is copied from SpeedQuizzing's public quiz finder (`lib/speedquizzing.js`): the USA (about 285 quizzes across 33 states in November 2026), Canada, Europe, and the rest of the world (Dubai and Abu Dhabi, Oman, Australia, New Zealand, South Africa and more, added December 2026). It runs a minute after the site first starts, then once a week. New ones are added, details are refreshed, and ones that disappear from SpeedQuizzing for 45 days are hidden. Once a host claims one, the import never touches it again. You can run it by hand, and see the last result, on the admin page. Set `SQ_SYNC=0` in Railway Variables to switch it off. SpeedQuizzing doesn't say how often each quiz runs, so they're listed as weekly with a note to check with the venue.
 
 **Photos:** up to 4 per listing (you can change this). Photos are shrunk on the host's own phone or computer before uploading (at most 1600px across and under 400 KB each), so even big phone photos upload quickly. The server refuses anything over the limit, anything that isn't a real JPEG, PNG or WebP, and all new photos once the total reaches the storage limit (1 GB to start). Photos that are uploaded but never used in a listing are deleted after a day.
 
@@ -50,12 +52,12 @@ Make a new **private** repository called `find-a-quiz` (github.com → New repos
 1. Open the site, search "Dudley" and tap a quiz.
 2. Go to `/admin` and log in. Use **＋ Add a quiz (free)** to try the form without paying.
 3. List one test quiz for real with your own card (1 quiz date = £2), check that it goes live and the edit link works, then refund yourself in SumUp and delete the test quiz on the admin page.
-4. A minute after the first start, check the admin page's SpeedQuizzing USA box says about 285 events were found.
+4. A minute after the first start, check the admin page's SpeedQuizzing box shows the events it found.
 5. Add the site to Google Search Console and submit `https://www.find-a-quiz.com/sitemap.xml` so Google finds every quiz page.
 
 ## Admin page (`/admin`)
 - Sales, takings, photo storage used, and open reports
-- The SpeedQuizzing USA import: when it last ran, what it found, and an **Import now** button
+- The SpeedQuizzing import (worldwide): when it last ran, what it found, and an **Import now** button
 - Settings: price per quiz date (0 = free, handy for a launch offer), the most dates that can be bought at once, photos per listing, biggest photo size, the photo storage limit, pausing new paid listings, and a message across the top of every page
 - Every listing: open an edit page for it, hide/show it, confirm/unconfirm it, give it 13 more dates free, or delete it
 - "Something wrong with this listing?" reports from players
