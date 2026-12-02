@@ -58,14 +58,16 @@ if (!db.migrations.wallHeath1stMonday) {
   db.migrations.wallHeath1stMonday = new Date().toISOString(); save();
 }
 // Quiz nights in holiday and city-break spots that SpeedQuizzing doesn't cover (Dec 2026), added once
-if (!db.migrations.worldSeed1) {
+for (const b of [1, 2]) {
+  if (db.migrations['worldSeed' + b]) continue;
   const taken = new Set(Object.values(db.listings).map((l) => l.slug));
   for (const l of worldListings(slugify)) {
-    if (db.listings[l.id]) continue;
+    if (l.batch !== b || db.listings[l.id]) continue;
+    delete l.batch;
     let slug = l.slug, n = 2; while (taken.has(slug)) slug = `${l.slug}-${n++}`;
     l.slug = slug; taken.add(slug); db.listings[l.id] = l;
   }
-  db.migrations.worldSeed1 = new Date().toISOString(); save();
+  db.migrations['worldSeed' + b] = new Date().toISOString(); save();
 }
 setImmediate(() => addBqlLogo());
 

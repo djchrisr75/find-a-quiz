@@ -15,7 +15,7 @@ There is nothing to install. It runs on Node.js 20 or newer, the same way as the
 | `/claim/...` | "Is this your quiz?" Hosts of the quizzes we found online can claim them (£2 per quiz date) to fix the details and get a ✓ Confirmed badge |
 | `/admin` | Your admin page (see below) |
 
-**Holiday and city-break quizzes:** 18 English-language quizzes that SpeedQuizzing doesn't cover, in Prague, Barcelona, Lisbon, Budapest, Berlin, Amsterdam, Madeira, Lanzarote and the Costa Blanca/Murcia, are in `lib/seed-world.js`. They were added once (December 2026) and are marked found online.
+**Holiday and city-break quizzes:** 21 English-language quizzes that SpeedQuizzing doesn't cover, in Prague, Barcelona, Lisbon, Budapest, Berlin, Amsterdam, Madeira, Lanzarote, Tenerife, Benidorm, Albufeira and the Costa Blanca/Murcia, are in `lib/seed-world.js`. They were added once (December 2026) and are marked found online.
 
 **Starting quizzes:** 85 Midlands quizzes found online (SpeedQuizzing's quiz finder, DesignMyNight, venue and tourism sites, CAMRA), plus your seven Big Quiz Live nights (marked ✓ Confirmed). They are in `lib/seed.js` and are only added the first time the site starts. Found-online ones say so on their page and ask players to check with the venue.
 
