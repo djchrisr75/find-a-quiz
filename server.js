@@ -468,7 +468,7 @@ function header() {
 <nav><a href="/">Find a quiz</a><a class="btn small" href="/list">List your quiz · ${esc(priceText())}</a></nav></header>`;
 }
 const footer = () => `<footer class="foot"><div><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="28" height="28"><span>find<b>a</b>quiz</span></a>
-<p>Quiz nights near you, wherever you are.</p></div><nav><a href="/quiz-nights">Quiz nights by town</a><a href="/list">List your quiz</a><a href="/about">About</a><a href="/terms">Terms &amp; privacy</a></nav></footer>`;
+<p>Quiz nights near you, wherever you are.</p><p class="sister">Need a singer, band, DJ or quiz host for your own event? Try our sister site <a href="https://www.findmyentertaiment.com" rel="noopener">Find My Entertainment</a>.</p></div><nav><a href="/quiz-nights">Quiz nights by town</a><a href="/list">List your quiz</a><a href="/about">About</a><a href="/terms">Terms &amp; privacy</a></nav></footer>`;
 const priceText = () => (db.settings.price > 0 ? `£${Number(db.settings.price) % 1 ? Number(db.settings.price).toFixed(2) : Number(db.settings.price)} a night` : 'free');
 
 // Google's Event rich results: name, startDate, location are required; endDate, image, offers (with url),

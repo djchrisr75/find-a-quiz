@@ -237,3 +237,6 @@ table.tbl { width: 100%; border-collapse: collapse; background: var(--paper); bo
 .town-list li { background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; }
 .town-list a { text-decoration: none; }
 .near { line-height: 2; }
+
+.foot .sister { color: var(--sun); }
+.foot .sister a { color: var(--sun); }
