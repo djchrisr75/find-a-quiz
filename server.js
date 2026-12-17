@@ -665,7 +665,11 @@ function pageWithSettings(file, extra = {}) {
 }
 
 // ---- The website ---------------------------------------------------------------------------------
+// Visitor tracker: /admin/visitors (admin login). Counts real people, no cookies, nothing personal kept.
+const visits = require('./lib/visits').createVisits({ dataDir: DATA_DIR, siteName: 'Find a Quiz', isAdmin: (req) => adminOk(req), auth: 'cookie', loginUrl: '/admin', ownHosts: ['find-a-quiz.com', 'up.railway.app'] });
+
 const server = http.createServer(async (req, res) => {
+  if (await visits.handle(req, res)) return;
   // The temporary Railway address shows the same pages as www.find-a-quiz.com: tell search engines to ignore it
   if (/\.up\.railway\.app$/i.test(String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().replace(/:\d+$/, ''))) res.setHeader('X-Robots-Tag', 'noindex');
   try {
